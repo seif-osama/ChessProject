@@ -8,6 +8,14 @@ package com.mycompany.chessproject;
  *
  * @author seifg
  */
-public class Bishop {
+public class Bishop extends Piece {
+
+    public Bishop(char c,  char x, char y){
+        super(c,x,y);
+        if (c == 'b')
+            notation = 'b';
+        else if(c=='w')
+            notation = 'B';
+    }
     
 }

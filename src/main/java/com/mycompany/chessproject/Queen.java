@@ -8,6 +8,13 @@ package com.mycompany.chessproject;
  *
  * @author seifg
  */
-public class Queen {
-    
+public class Queen extends Piece  {
+    public Queen(char c,  char x, char y){
+        super(c,x,y);
+        if (c == 'b')
+            notation = 'q';
+        else if(c=='w')
+            notation = 'Q';
+            
+    }
 }

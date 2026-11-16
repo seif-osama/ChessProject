@@ -8,6 +8,13 @@ package com.mycompany.chessproject;
  *
  * @author seifg
  */
-public class Pawn {
-    
+public class Pawn extends Piece  {
+
+    public Pawn(char c,  char x, char y){
+        super(c,x,y);
+        if (c == 'b')
+            notation = 'p';
+        else if(c=='w')
+            notation = 'P';
+    }
 }

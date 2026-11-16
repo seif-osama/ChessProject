@@ -8,6 +8,12 @@ package com.mycompany.chessproject;
  *
  * @author seifg
  */
-public class Rook {
-    
+public class Rook extends Piece {
+    public Rook(char c,  char x, char y){
+        super(c,x,y);
+        if (c == 'b')
+            notation = 'r';
+        else if(c=='w')
+            notation = 'R';
+    }
 }

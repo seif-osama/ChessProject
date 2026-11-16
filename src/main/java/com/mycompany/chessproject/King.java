@@ -8,6 +8,13 @@ package com.mycompany.chessproject;
  *
  * @author seifg
  */
-public class King {
-    
+public class King extends Piece  {
+
+    public King(char c,  char x, char y){
+        super(c,x,y);
+        if (c == 'b')
+            notation = 'k';
+        else if(c=='w')
+            notation = 'K';
+    }
 }
