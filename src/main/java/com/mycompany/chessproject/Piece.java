@@ -4,6 +4,8 @@
  */
 package com.mycompany.chessproject;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author seifg
@@ -20,13 +22,15 @@ abstract public class Piece {
         this.y =y;
     }
     
-    public char getX(){
+    public char getColumn(){
         return x;
     }
-    public char getY(){
+    public char getRow(){
         return y;
     }
     public char getNotation(){
         return notation;
     }
+    
+    public abstract ArrayList<String> getLegalMoves(char x, char y);
 }

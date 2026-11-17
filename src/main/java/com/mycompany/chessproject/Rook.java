@@ -4,6 +4,8 @@
  */
 package com.mycompany.chessproject;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author seifg
@@ -15,5 +17,11 @@ public class Rook extends Piece {
             notation = 'r';
         else if(c=='w')
             notation = 'R';
+    }
+    
+    @Override
+    public ArrayList<String> getLegalMoves(char x, char y){
+        ArrayList<String> legalMoves = new ArrayList<>();
+        return legalMoves;
     }
 }

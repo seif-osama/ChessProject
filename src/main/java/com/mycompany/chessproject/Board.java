@@ -1,4 +1,5 @@
 package com.mycompany.chessproject;
+import java.util.ArrayList;
 
 public class Board {
     private Object[][] board;
@@ -63,21 +64,42 @@ public class Board {
     }
     public void setInitialPos(){
             for(int i = 0; i < 16; i++){
-                int xPos = whitePieces[i].getX() -'a';
-                int yPos = whitePieces[i].getY() - '0';
+                int col = whitePieces[i].getColumn() -'a';
+                int row = whitePieces[i].getRow() - '1';
                 // y is the rows and x is the columns
                 
-                board[yPos -1][xPos] = whitePieces[i];
+                board[row][col] = whitePieces[i];
                 
             }
             
             for(int i = 0; i < 16; i++){
-                int xPos = blackPieces[i].getX() -'a';
-                int yPos = blackPieces[i].getY() - '0';
+                int col = blackPieces[i].getColumn() -'a';
+                int row = blackPieces[i].getRow() - '1';
                 
                 
-                board[yPos-1][xPos] = blackPieces[i];
+                board[row][col] = blackPieces[i];
             }
                 
+    }
+    
+    public Object getPiece(String location){
+        //suppose location is a2
+        int col = location.charAt(0) - 'a';
+        int row = location.charAt(1) - '1';
+        if(board[row][col] instanceof Piece)
+            return (Piece)board[row][col];
+        else
+            return null;
+    }
+    
+    
+    public ArrayList<String> getLegalMoves(String location){
+        
+        ArrayList<String> legalMoves = new ArrayList<>();
+        if (getPiece(location)!=null){
+             Piece p = (Piece)getPiece(location);
+             legalMoves = p.getLegalMoves(p.x, p.y);
+        }
+        return legalMoves;
     }
 }

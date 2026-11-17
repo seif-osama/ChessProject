@@ -4,6 +4,8 @@
  */
 package com.mycompany.chessproject;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author seifg
@@ -18,4 +20,43 @@ public class Bishop extends Piece {
             notation = 'B';
     }
     
+    @Override
+    public ArrayList<String> getLegalMoves(char x, char y){
+        int col = x - 'a';
+        int row = y - '1';
+        
+        int colcopy = col;
+        int rowcopy = row;
+        
+        ArrayList<String> legalMoves = new ArrayList<>();
+        
+        while(col<7&&row<7){
+            col++; row++;
+            String s = "" + (char)(col+'a') + (char)(row+'1');
+            
+            legalMoves.add(s);
+        }
+        col = colcopy; row = rowcopy;
+        while(col<7&&row>0){
+            col++; row--;
+            String s = "" + (char)(col+'a') + (char)(row+'1');
+            legalMoves.add(s);
+        }
+        col = colcopy; row = rowcopy;
+        while(col>0&&row<7){
+            col--; row++;
+            String s = "" + (char)(col+'a') + (char)(row+'1');
+            legalMoves.add(s);
+        }
+        col = colcopy; row = rowcopy;
+        while(col>0&&row>0){
+            col--; row--;
+            String s = "" + (char)(col+'a') + (char)(row+'1');
+            
+            legalMoves.add(s);
+        }
+        
+        return legalMoves;
+        
+    }
 }
