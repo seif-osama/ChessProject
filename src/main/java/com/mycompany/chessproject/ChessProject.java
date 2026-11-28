@@ -8,7 +8,7 @@ public class ChessProject {
         Board board = new Board();
         //board.getBoard();
         ArrayList<String> legalMoves = new ArrayList<>();
-        legalMoves = board.getLegalMoves("c1");
+        legalMoves = board.getLegalMoves("b8");
         for(int i = 0; i < legalMoves.size(); i++)
             System.out.println(legalMoves.get(i));
     }

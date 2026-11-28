@@ -1,8 +1,8 @@
 package com.mycompany.chessproject;
 import java.util.ArrayList;
 
-public class Board {
-    private Object[][] board;
+public class Board{
+    static Object[][] board;
     Piece[] whitePieces;
     Piece[] blackPieces;
     public Board(){
@@ -81,8 +81,7 @@ public class Board {
             }
                 
     }
-    
-    public Object getPiece(String location){
+    public static Object getPiece(String location){
         //suppose location is a2
         int col = location.charAt(0) - 'a';
         int row = location.charAt(1) - '1';
@@ -96,10 +95,12 @@ public class Board {
     public ArrayList<String> getLegalMoves(String location){
         
         ArrayList<String> legalMoves = new ArrayList<>();
+        Piece p = (Piece)getPiece(location);
         if (getPiece(location)!=null){
-             Piece p = (Piece)getPiece(location);
+             
              legalMoves = p.getLegalMoves(p.x, p.y);
         }
+        
         return legalMoves;
     }
 }

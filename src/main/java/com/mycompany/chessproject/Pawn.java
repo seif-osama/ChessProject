@@ -11,7 +11,9 @@ import java.util.ArrayList;
  * @author seifg
  */
 public class Pawn extends Piece  {
-
+    
+    boolean moved;
+    
     public Pawn(char c,  char x, char y){
         super(c,x,y);
         if (c == 'b')
@@ -22,7 +24,35 @@ public class Pawn extends Piece  {
     
     @Override
     public ArrayList<String> getLegalMoves(char x, char y){
+        int col = x - 'a';
+        int row = y - '1';
+        
+        
+        
         ArrayList<String> legalMoves = new ArrayList<>();
+        
+        if(moved==true){
+            if(color=='w')
+                row--;
+            else if (color=='b')
+                row++;
+            
+            
+            String s = "" + (char)(col+'a') + (char)(row+'1');
+            if(!(Board.getPiece(s) instanceof Piece))
+                legalMoves.add(s);
+        }
+        else{
+            if(color=='w')
+                row-=2;
+            else if(color == 'b')
+                row+=2;
+            
+            String s = "" + (char)(col+'a') + (char)(row+'1');
+            if(!(Board.getPiece(s) instanceof Piece))
+                legalMoves.add(s);
+            
+        }
         return legalMoves;
     }
 }

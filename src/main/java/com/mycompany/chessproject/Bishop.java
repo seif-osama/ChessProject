@@ -10,7 +10,7 @@ import java.util.ArrayList;
  *
  * @author seifg
  */
-public class Bishop extends Piece {
+public class Bishop extends Piece{
 
     public Bishop(char c,  char x, char y){
         super(c,x,y);
@@ -33,25 +33,32 @@ public class Bishop extends Piece {
         while(col<7&&row<7){
             col++; row++;
             String s = "" + (char)(col+'a') + (char)(row+'1');
-            
+            if(Board.getPiece(s) instanceof Piece)
+                break;
             legalMoves.add(s);
         }
         col = colcopy; row = rowcopy;
         while(col<7&&row>0){
             col++; row--;
             String s = "" + (char)(col+'a') + (char)(row+'1');
+            if(Board.getPiece(s) instanceof Piece)
+                break;
             legalMoves.add(s);
         }
         col = colcopy; row = rowcopy;
         while(col>0&&row<7){
             col--; row++;
             String s = "" + (char)(col+'a') + (char)(row+'1');
+            if(Board.getPiece(s) instanceof Piece)
+                break;
             legalMoves.add(s);
         }
         col = colcopy; row = rowcopy;
         while(col>0&&row>0){
             col--; row--;
             String s = "" + (char)(col+'a') + (char)(row+'1');
+            if(Board.getPiece(s) instanceof Piece)
+                break;
             
             legalMoves.add(s);
         }
@@ -59,4 +66,8 @@ public class Bishop extends Piece {
         return legalMoves;
         
     }
+    
+    
+    
+    
 }
