@@ -1,15 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.chessproject;
 
 import java.util.ArrayList;
 
-/**
- *
- * @author seifg
- */
 public class Rook extends Piece {
     public Rook(char c,  char x, char y){
         super(c,x,y);
@@ -22,6 +14,47 @@ public class Rook extends Piece {
     @Override
     public ArrayList<String> getLegalMoves(char x, char y){
         ArrayList<String> legalMoves = new ArrayList<>();
+        
+        int col = x - 'a';
+        int row = y - '1';
+        
+        int colcopy = col;
+        int rowcopy = row;
+        while(col<7){
+            col++;
+            String s = "" + (char)(col+'a') + (char)(row+'1');
+            if(Board.getPiece(s) instanceof Piece)
+                break;
+            legalMoves.add(s);
+        }
+        col = colcopy; row = rowcopy;
+        while(row>0){
+            row--;
+            String s = "" + (char)(col+'a') + (char)(row+'1');
+            if(Board.getPiece(s) instanceof Piece)
+                break;
+            legalMoves.add(s);
+        }
+        col = colcopy; row = rowcopy;
+        while(row<7){
+            row++;
+            String s = "" + (char)(col+'a') + (char)(row+'1');
+            if(Board.getPiece(s) instanceof Piece)
+                break;
+            legalMoves.add(s);
+        }
+        col = colcopy; row = rowcopy;
+        while(col>0){
+            col--;
+            String s = "" + (char)(col+'a') + (char)(row+'1');
+            if(Board.getPiece(s) instanceof Piece)
+                break;
+            
+            legalMoves.add(s);
+        }
+        
         return legalMoves;
     }
+    
+    
 }

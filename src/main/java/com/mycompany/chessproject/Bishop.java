@@ -1,15 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.chessproject;
 
 import java.util.ArrayList;
 
-/**
- *
- * @author seifg
- */
 public class Bishop extends Piece{
 
     public Bishop(char c,  char x, char y){
@@ -68,6 +60,6 @@ public class Bishop extends Piece{
     }
     
     
-    
+    // TODO: POLISH THIS SHIT USING THE KING'S IMPLEMENTATION
     
 }

@@ -6,10 +6,6 @@ package com.mycompany.chessproject;
 
 import java.util.ArrayList;
 
-/**
- *
- * @author seifg
- */
 abstract public class Piece {
     protected char color;
     protected char x;
@@ -33,4 +29,15 @@ abstract public class Piece {
     }
     
     public abstract ArrayList<String> getLegalMoves(char x, char y);
+    
+    public void addMove(char x, char y, ArrayList<String> legalMoves){
+        if (x >= 'a' && x <= 'h' && y >= '1' && y <= '8') {
+            String s = "" + x + y;
+            if(!(Board.getPiece(s) instanceof Piece)){
+                Piece p = (Piece)Board.getPiece(s);
+                if(p.color != color)
+                    legalMoves.add(s);
+            }
+        }
+    }
 }

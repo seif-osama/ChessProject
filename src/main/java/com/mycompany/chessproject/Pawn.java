@@ -43,14 +43,27 @@ public class Pawn extends Piece  {
                 legalMoves.add(s);
         }
         else{
-            if(color=='w')
-                row-=2;
-            else if(color == 'b')
-                row+=2;
+            if(color=='w'){
+                row--;
+                String s = "" + (char)(col+'a') + (char)(row+'1');
+                if(!(Board.getPiece(s) instanceof Piece))
+                    legalMoves.add(s);
+                row--;
+                s = "" + (char)(col+'a') + (char)(row+'1');
+                if(!(Board.getPiece(s) instanceof Piece))
+                    legalMoves.add(s);
+            }
+            else if(color == 'b'){
+                row++;
+                String s = "" + (char)(col+'a') + (char)(row+'1');
+                if(!(Board.getPiece(s) instanceof Piece))
+                    legalMoves.add(s);
+                row++;
+                s = "" + (char)(col+'a') + (char)(row+'1');
+                if(!(Board.getPiece(s) instanceof Piece))
+                    legalMoves.add(s);
+            }
             
-            String s = "" + (char)(col+'a') + (char)(row+'1');
-            if(!(Board.getPiece(s) instanceof Piece))
-                legalMoves.add(s);
             
         }
         return legalMoves;
