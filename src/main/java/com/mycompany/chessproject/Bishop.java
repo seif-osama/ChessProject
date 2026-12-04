@@ -13,7 +13,7 @@ public class Bishop extends Piece{
     }
     
     @Override
-    public ArrayList<String> getLegalMoves(char x, char y){
+    public ArrayList<String> getLegalMoves(){
         int col = x - 'a';
         int row = y - '1';
         

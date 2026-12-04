@@ -13,7 +13,7 @@ public class King extends Piece  {
     }
     
     @Override
-    public ArrayList<String> getLegalMoves(char x, char y){
+    public ArrayList<String> getLegalMoves(){
         ArrayList<String> legalMoves = new ArrayList<>();
         
         int col = x - 'a';

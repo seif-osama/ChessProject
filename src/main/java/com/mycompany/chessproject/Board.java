@@ -98,7 +98,7 @@ public class Board{
         Piece p = (Piece)getPiece(location);
         if (getPiece(location)!=null){
              
-             legalMoves = p.getLegalMoves(p.x, p.y);
+             legalMoves = p.getLegalMoves();
         }
         
         return legalMoves;

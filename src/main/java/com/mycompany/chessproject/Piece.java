@@ -28,7 +28,7 @@ abstract public class Piece {
         return notation;
     }
     
-    public abstract ArrayList<String> getLegalMoves(char x, char y);
+    public abstract ArrayList<String> getLegalMoves();
     
     public void addMove(char x, char y, ArrayList<String> legalMoves){
         if (x >= 'a' && x <= 'h' && y >= '1' && y <= '8') {
