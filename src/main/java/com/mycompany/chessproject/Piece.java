@@ -11,11 +11,13 @@ abstract public class Piece {
     protected char x;
     protected char y;
     char notation;
+    ArrayList<String> legalMoves;
     
     public Piece(char c, char x, char y){
         this.color = c;
         this.x = x;
         this.y =y;
+        legalMoves = new ArrayList<String>();
     }
     
     public char getColumn(){
@@ -28,16 +30,18 @@ abstract public class Piece {
         return notation;
     }
     
+    public char getColor(){ return color;}
+    
     public abstract ArrayList<String> getLegalMoves();
     
-    public void addMove(char x, char y, ArrayList<String> legalMoves){
+    public void addMove(char x, char y){
         if (x >= 'a' && x <= 'h' && y >= '1' && y <= '8') {
             String s = "" + x + y;
-            if(!(Board.getPiece(s) instanceof Piece)){
-                Piece p = (Piece)Board.getPiece(s);
-                if(p.color != color)
-                    legalMoves.add(s);
-            }
+            Piece p = (Piece)Board.getPiece(s);
+            if(p == null || p.color != color)
+                legalMoves.add(s);
         }
     }
+    
+    
 }

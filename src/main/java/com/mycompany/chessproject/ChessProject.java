@@ -7,9 +7,11 @@ public class ChessProject {
     public static void main(String[] args) {
         Board board = new Board();
         //board.getBoard();
-        ArrayList<String> legalMoves = new ArrayList<>();
-        legalMoves = board.getLegalMoves("g2");
-        for(int i = 0; i < legalMoves.size(); i++)
-            System.out.println(legalMoves.get(i));
+        ArrayList<String> legalMoves = new ArrayList<>(); 
+        
+        board.Move("b1","c3");
+
+        board.getBoard();
+        
     }
 }

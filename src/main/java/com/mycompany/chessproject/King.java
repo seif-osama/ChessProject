@@ -28,7 +28,7 @@ public class King extends Piece  {
             int n = directions[i][1];
             col+=k;
             row+=n;
-            addMove((char)(col+'a'), (char)(row+'1'), legalMoves);
+            addMove((char)(col+'a'), (char)(row+'1'));
             i++;
             col = colcopy;
             row = rowcopy;

@@ -20,7 +20,7 @@ public class Bishop extends Piece{
         int colcopy = col;
         int rowcopy = row;
         
-        ArrayList<String> legalMoves = new ArrayList<>();
+        
         
         while(col<7&&row<7){
             col++; row++;

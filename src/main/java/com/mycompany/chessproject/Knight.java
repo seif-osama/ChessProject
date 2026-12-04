@@ -20,7 +20,7 @@ public class Knight extends Piece  {
         
         int colcopy = col;
         int rowcopy = row;
-        ArrayList<String> legalMoves = new ArrayList<>();
+        
         //String[] places = new String[8];
         
         row-=2; col--;

@@ -1,15 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.chessproject;
 
 import java.util.ArrayList;
 
-/**
- *
- * @author seifg
- */
 public class Pawn extends Piece  {
     
     boolean moved;
@@ -26,46 +18,35 @@ public class Pawn extends Piece  {
     public ArrayList<String> getLegalMoves(){
         int col = x - 'a';
         int row = y - '1';
-        
-        
-        
-        ArrayList<String> legalMoves = new ArrayList<>();
-        
+       
         if(moved==true){
             if(color=='w')
-                row--;
-            else if (color=='b')
                 row++;
+            else if (color=='b')
+                row--;
             
             
-            String s = "" + (char)(col+'a') + (char)(row+'1');
-            if(!(Board.getPiece(s) instanceof Piece))
-                legalMoves.add(s);
+            addMove((char)(col+'a'), (char)(row+'1'));
         }
         else{
             if(color=='w'){
-                row--;
-                String s = "" + (char)(col+'a') + (char)(row+'1');
-                if(!(Board.getPiece(s) instanceof Piece))
-                    legalMoves.add(s);
-                row--;
-                s = "" + (char)(col+'a') + (char)(row+'1');
-                if(!(Board.getPiece(s) instanceof Piece))
-                    legalMoves.add(s);
+                row++;
+                addMove((char)(col+'a'), (char)(row+'1'));
+                row++;
+                addMove((char)(col+'a'), (char)(row+'1'));
             }
             else if(color == 'b'){
-                row++;
-                String s = "" + (char)(col+'a') + (char)(row+'1');
-                if(!(Board.getPiece(s) instanceof Piece))
-                    legalMoves.add(s);
-                row++;
-                s = "" + (char)(col+'a') + (char)(row+'1');
-                if(!(Board.getPiece(s) instanceof Piece))
-                    legalMoves.add(s);
+                row--;
+                addMove((char)(col+'a'), (char)(row+'1'));
+                row--;
+                addMove((char)(col+'a'), (char)(row+'1'));
             }
             
             
         }
         return legalMoves;
     }
+    
+    
+    
 }

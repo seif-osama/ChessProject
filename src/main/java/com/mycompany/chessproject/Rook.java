@@ -13,7 +13,7 @@ public class Rook extends Piece {
     
     @Override
     public ArrayList<String> getLegalMoves(){
-        ArrayList<String> legalMoves = new ArrayList<>();
+        
         
         int col = x - 'a';
         int row = y - '1';
